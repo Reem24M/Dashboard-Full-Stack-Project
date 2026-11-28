@@ -13,7 +13,9 @@ connectDB();
 
 const app=express()
 
-app.use(cors())
+app.use(cors({
+    origin:"http://localhost:5173"
+}))
 app.use(express.json())
 
 app.use('/auth',authRoutes)
@@ -21,7 +23,7 @@ app.use('/products',productRoutes)
 app.use('/users',userRoutes)
 app.use('/orders',ordersRoutes)
 app.use('/dashboard',dashboardRoute)
-const PORT=process.env.PORT 
+
 
 app.get("/",(req,res)=>{
     res.send("hello world")
@@ -34,6 +36,8 @@ app.get("/api/users",(req,res)=>{
     ]
     res.json(users)
 })
+const PORT = process.env.PORT || 3000
+
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`)
 })

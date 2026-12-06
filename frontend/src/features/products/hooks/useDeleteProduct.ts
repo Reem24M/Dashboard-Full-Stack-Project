@@ -1,18 +1,24 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { DeleteProduct } from "../services/product.service"
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { DeleteProduct } from "../services/product.service";
 
+export const useDeleteProduct = () => {
+    const queryClient = useQueryClient();
 
-export const useDeleteProduct = (id: string) => {
-    const query = useQueryClient()
     return useMutation({
-        mutationFn: () => DeleteProduct(id),
-        onSuccess: () => {
-            query.invalidateQueries({
-                queryKey: ["product"]
-            })
+        mutationFn: DeleteProduct,
+
+        onSuccess: (_, id) => {
+            queryClient.invalidateQueries({
+                queryKey: ["products"],
+            });
+
+            queryClient.invalidateQueries({
+                queryKey: ["product", id],
+            });
         },
+
         onError: (error) => {
-            console.log(error)
-        }
-    })
-}
+            console.log(error);
+        },
+    });
+};

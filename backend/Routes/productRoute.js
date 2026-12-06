@@ -10,7 +10,7 @@ const router = express.Router();
 router.get("/", GetAllProducts);
 router.get("/:id", GetProductById);
 router.post("/", CreateProduct);
-router.put("/:id", UpdateProduct);
+router.patch("/:id", UpdateProduct);
 router.delete("/:id", DeleteProduct);
 
 export default router;

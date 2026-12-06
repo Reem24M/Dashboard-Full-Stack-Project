@@ -7,6 +7,11 @@ function Navbar() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <motion.header
       initial={{ y: -15, opacity: 0 }}
@@ -56,7 +61,7 @@ function Navbar() {
           <div className="h-9 w-px bg-[#E8EEE9]" />
 
           <button
-            onClick={logout}
+            onClick={handleLogout}
             className="group flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-[#7B8980] transition-all hover:bg-red-50 hover:text-red-500"
           >
             <LogOut

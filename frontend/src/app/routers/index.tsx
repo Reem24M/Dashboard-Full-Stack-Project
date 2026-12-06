@@ -10,7 +10,7 @@ import LoginPage from "../../features/auth/pages/login"
 
 const router = createBrowserRouter([
     {
-        path: "/",
+
         element: <DashboardLayout />,
         children: [
 

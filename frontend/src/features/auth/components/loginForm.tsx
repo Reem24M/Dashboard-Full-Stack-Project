@@ -49,6 +49,7 @@ function LoginForm() {
 
     } catch (error) {
       console.log(error)
+      alert("this user not found")
     }
 
   }

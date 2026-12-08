@@ -11,6 +11,7 @@ import NotFoundPage from "../../features/Not Found/notfound";
 
 import DashboardLayout from "../../layouts/DashboardLayout";
 import ProtectedRoute from "../../core/routes/ProtectedRoute";
+import AddProduct from "../../features/products/pages/add-products";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,11 @@ const router = createBrowserRouter([
             path: "/products",
             element: <Products />,
           },
+          {
+            path: "/products/new",
+            element: <AddProduct />,
+          }
+          ,
           {
             path: "/orders",
             element: <Orders />,

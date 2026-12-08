@@ -18,6 +18,7 @@ import {
 import { useProducts } from "../hooks/useProducts";
 import { useDeleteProduct } from "../hooks/useDeleteProduct";
 import type { Product } from "../types/product.type";
+import { Link } from "react-router-dom";
 
 export default function Products() {
   const { data: products = [], isLoading, isError, error, refetch, isFetching } =
@@ -166,12 +167,15 @@ export default function Products() {
 
           <button
             type="button"
-            disabled
+            // disabled
+            
             title="Add product form will be connected next"
             className="flex cursor-not-allowed items-center gap-2 rounded-xl bg-[#15C37E] px-5 py-3 text-sm font-semibold text-white opacity-70 shadow-lg shadow-emerald-100"
           >
+            <Link to="/products/new">
             <Plus size={18} />
             Add Product
+            </Link>
           </button>
         </div>
       </motion.div>

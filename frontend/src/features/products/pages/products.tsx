@@ -168,13 +168,13 @@ export default function Products() {
           <button
             type="button"
             // disabled
-            
+
             title="Add product form will be connected next"
             className="flex cursor-not-allowed items-center gap-2 rounded-xl bg-[#15C37E] px-5 py-3 text-sm font-semibold text-white opacity-70 shadow-lg shadow-emerald-100"
           >
             <Link to="/products/new">
-            <Plus size={18} />
-            Add Product
+              <Plus size={18} />
+              Add Product
             </Link>
           </button>
         </div>
@@ -356,15 +356,14 @@ export default function Products() {
                         {/* Status */}
                         <td className="px-6 py-4">
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                              !product.isActive
+                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${!product.isActive
                                 ? "bg-gray-100 text-gray-500"
                                 : product.stock === 0
                                   ? "bg-red-50 text-red-600"
                                   : product.stock <= 5
                                     ? "bg-amber-50 text-amber-600"
                                     : "bg-emerald-50 text-emerald-600"
-                            }`}
+                              }`}
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-current" />
                             {!product.isActive
@@ -382,11 +381,12 @@ export default function Products() {
                           <div className="flex items-center justify-center gap-2">
                             <button
                               type="button"
-                              disabled
                               title="Edit will be connected next"
-                              className="rounded-lg p-2 text-gray-400 opacity-50"
+                              className="rounded-lg p-2 text-emerald-500 opacity-100 bg-emerald-100"
                             >
-                              <Pencil size={17} />
+                              <Link to={`/product/${product._id}`}>
+                                <Pencil size={17} />
+                              </Link>
                             </button>
 
                             <button
